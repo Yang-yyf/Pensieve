@@ -31,7 +31,7 @@
 5. **C. 文档收录**——api-flat 三件套收录新端点（含同步/终止语义与★决策落定后的口径）。
 
 ## 完成标准
-- [ ] A 标注落地（三文件）
-- [ ] B1/B2/B3 代码+单测+commit
-- [ ] C api-flat 收录
-- [ ] 发版验证（用户触发）
+- [x] A 标注落地（三文件，commit 31db3127）
+- [x] B1/B2/B3 代码+单测+commit（b6c89c68 + 5cf228f0，单测 20 条绿）
+- [x] C api-flat 收录（aa8f4bd5）
+- [ ] 发版验证（用户触发；依赖：schema-merge 82 执行 + 网关 allowed_paths 加 /api/v1/ops/price-custom*）
