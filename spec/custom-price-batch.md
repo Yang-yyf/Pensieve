@@ -20,7 +20,7 @@
 3. 黑名单：t_book_price_limit_blacklist 命中即 SKIPPED（唯一业务限制，无开关）。
 4. 台账：source=humanCommand、activity=custom_price；**不做 v4 仲裁**（不查/不拦），保留台账便于追溯。
 5. itemId+skuId 寻址：item 行直接带 product_id+sku_id → 直改平台；缺一即拒（请求校验，非业务拦截）。bookId 寻址默认**全部挂点**（区别于 workbuddy 单挂点坑）。
-6. 同步包装：独立 `/sync` 端点，`waitSeconds` 默认 10（钳 [1,30]）服务端轮询至完成/超时；`/async` 立即返回。超时 → 终止：CUSTOM_QUEUED→直接 CANCELLED；RUNNING→置 `CANCELLING`，worker 分页循环每页检查即停（未执行 PENDING 置 CANCELLED 留痕）。
+6. 同步包装：独立 `/sync` 端点，服务端固定最大等待 30 秒（无参数，2026-11-03 用户口径）轮询至完成/超时；`/async` 立即返回。超时 → 终止：CUSTOM_QUEUED→直接 CANCELLED；RUNNING→置 `CANCELLING`，worker 分页循环每页检查即停（未执行 PENDING 置 CANCELLED 留痕）。
 7. 并发/预过滤：沿用任务模型（concurrency 列）；不做冷却（自定义价是明确意图）。
 
 ## Sub-goals
